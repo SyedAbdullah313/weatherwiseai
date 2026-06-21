@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model WeatherRequest {
+  id             Int      @id @default(autoincrement())
+  locationInput  String
+  resolvedName   String
+  country        String?
+  latitude       Float
+  longitude      Float
+  startDate      String?
+  endDate        String?
+  currentTemp    Float?
+  weatherCode    Int?
+  windSpeed      Float?
+  forecastJson   String
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
